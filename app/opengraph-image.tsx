@@ -48,7 +48,7 @@ export default async function OG() {
               color: "#a1a1aa",
             }}
           >
-            sumeetshrestha.dev
+            shresthasumeet.com.np
           </span>
         </div>
 
