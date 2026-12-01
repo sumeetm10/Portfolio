@@ -11,8 +11,8 @@ export const siteConfig = {
   tagline: "Full-Stack Developer crafting real-time, data-driven web experiences.",
   description:
     "Senior Developer at NepseTrading. I build fast, reliable web platforms — real-time data feeds, interactive charts, and full-stack applications with Next.js, NestJS, and Postgres.",
-  // ⚠️ Swap this with your real domain before deploy (e.g. https://sumeetshrestha.dev)
-  url: "https://sumeetshrestha.vercel.app",
+  // Production domain — drives metadata, OG, canonical, sitemap, robots, JSON-LD
+  url: "https://shresthasumeet.com.np",
   ogImage: "/og.png",
   location: "Kathmandu, Nepal",
   email: "sthasumit676@gmail.com",
