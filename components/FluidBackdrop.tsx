@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
+import { pauseWhenOffscreen } from "@/lib/pauseOffscreen";
 
 // =============================================================
 // FluidBackdrop
@@ -46,13 +47,14 @@ export default function FluidBackdrop() {
     () => {
       const els = ref.current?.querySelectorAll<HTMLDivElement>(".fluid-blob");
       if (!els || !els.length) return;
+      const loops: gsap.core.Tween[] = [];
 
       els.forEach((el, i) => {
         const cfg = blobs[i];
         // Each blob drifts in a random circular/elliptical path.
         // repeatRefresh: true → random() values re-roll on every iteration,
         // so the motion never repeats the same path. Looks like fluid.
-        gsap.to(el, {
+        loops.push(gsap.to(el, {
           xPercent: "random(-30, 30)",
           yPercent: "random(-25, 25)",
           scale: "random(0.75, 1.35)",
@@ -62,10 +64,10 @@ export default function FluidBackdrop() {
           repeatRefresh: true,
           yoyo: true,
           ease: "sine.inOut",
-        });
+        }));
 
         // Slow rotation for extra organic feel
-        gsap.to(el, {
+        loops.push(gsap.to(el, {
           rotation: "random(-25, 25)",
           duration: cfg.duration * 1.4,
           delay: cfg.delay,
@@ -73,8 +75,11 @@ export default function FluidBackdrop() {
           repeatRefresh: true,
           yoyo: true,
           ease: "sine.inOut",
-        });
+        }));
       });
+
+      // Blobs are huge + heavily blurred: only animate while visible.
+      pauseWhenOffscreen(ref.current?.closest("section") ?? ref.current, loops);
     },
     { scope: ref }
   );

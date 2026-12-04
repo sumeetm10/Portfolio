@@ -8,6 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MapPin, Briefcase, GraduationCap, Sparkles } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import { about, siteConfig } from "@/lib/data";
+import { pauseWhenOffscreen } from "@/lib/pauseOffscreen";
 
 // =============================================================
 // About — cinematic image composition
@@ -108,38 +109,41 @@ export default function About() {
 
       // -------------------- Continuous (idle) animations --------------------
 
+      const loops: gsap.core.Tween[] = [];
+
       // Photo gently bobs up and down
-      gsap.to(".about-photo", {
+      loops.push(gsap.to(".about-photo", {
         y: -8,
         duration: 3.2,
         repeat: -1,
         yoyo: true,
         ease: "sine.inOut",
         delay: 1.4, // after entrance settles
-      });
+      }));
 
-      // Scanline sweeps across the photo every ~5s
-      gsap.set(".photo-scanline", { top: "0%" });
-      gsap.to(".photo-scanline", {
-        top: "100%",
+      // Scanline sweeps across the photo every ~5s. Animates transform
+      // (y), not top — top would force a layout recalc every frame.
+      loops.push(gsap.fromTo(".photo-scanline", { y: 0 }, {
+        y: () => (photoRef.current?.offsetHeight ?? 0),
+        invalidateOnRefresh: true,
         duration: 3.5,
         repeat: -1,
         ease: "none",
         repeatDelay: 1.5,
-      });
+      }));
 
       // REC indicator pulses
-      gsap.to(".rec-dot", {
+      loops.push(gsap.to(".rec-dot", {
         opacity: 0.3,
         duration: 0.8,
         repeat: -1,
         yoyo: true,
         ease: "sine.inOut",
-      });
+      }));
 
       // Each chip drifts subtly on its own rhythm
       gsap.utils.toArray<HTMLElement>(".about-chip").forEach((chip, i) => {
-        gsap.to(chip, {
+        loops.push(gsap.to(chip, {
           y: `+=${gsap.utils.random(-10, 10)}`,
           rotation: `+=${gsap.utils.random(-2, 2)}`,
           duration: gsap.utils.random(4, 7),
@@ -147,8 +151,10 @@ export default function About() {
           repeat: -1,
           yoyo: true,
           ease: "sine.inOut",
-        });
+        }));
       });
+
+      pauseWhenOffscreen(ref.current, loops);
 
       // -------------------- Mouse parallax on the photo composition --------------------
       const comp = compositionRef.current;
@@ -264,7 +270,7 @@ export default function About() {
 
             {/* Scanline */}
             <div
-              className="photo-scanline absolute inset-x-0 h-[2px] pointer-events-none"
+              className="photo-scanline absolute inset-x-0 top-0 h-[2px] pointer-events-none"
               style={{
                 background:
                   "linear-gradient(90deg, transparent, rgba(239,68,68,0.7), transparent)",

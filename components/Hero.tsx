@@ -8,6 +8,7 @@ import { ArrowDown, Github, Linkedin, Mail } from "lucide-react";
 import { siteConfig } from "@/lib/data";
 import MagneticButton from "./MagneticButton";
 import EmberField from "./EmberField";
+import { pauseWhenOffscreen } from "@/lib/pauseOffscreen";
 import { INTRO_DONE_EVENT } from "./CinematicIntro";
 
 /**
@@ -132,7 +133,7 @@ export default function Hero() {
       }
 
       // Aurora drift — slow looping gradient blob
-      gsap.to(".aurora-a", {
+      const auroraA = gsap.to(".aurora-a", {
         x: 60,
         y: -40,
         duration: 14,
@@ -140,7 +141,7 @@ export default function Hero() {
         yoyo: true,
         ease: "sine.inOut",
       });
-      gsap.to(".aurora-b", {
+      const auroraB = gsap.to(".aurora-b", {
         x: -80,
         y: 50,
         duration: 18,
@@ -148,6 +149,8 @@ export default function Hero() {
         yoyo: true,
         ease: "sine.inOut",
       });
+
+      pauseWhenOffscreen(containerRef.current, [auroraA, auroraB]);
 
       // Parallax on scroll
       gsap.to(".hero-parallax", {

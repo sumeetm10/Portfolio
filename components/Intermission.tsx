@@ -6,6 +6,7 @@ import { gsap } from "gsap";
 import { Draggable } from "gsap/Draggable";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MousePointer2, Hand } from "lucide-react";
+import { pauseWhenOffscreen } from "@/lib/pauseOffscreen";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(Draggable, ScrollTrigger);
@@ -70,6 +71,7 @@ export default function Intermission() {
         yoyo: true,
         ease: "sine.inOut",
       });
+      pauseWhenOffscreen(ref.current, [pulse]);
 
       // Draggable ball with elastic spring-back to origin
       let drag: Draggable | undefined;
