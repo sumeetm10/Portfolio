@@ -24,6 +24,8 @@ const config: Config = {
           dim: "rgb(var(--c-ink-dim) / <alpha-value>)",
         },
         line: "rgb(var(--c-ink) / var(--line-alpha))",
+        // Third colour (10% rule): "signal" green — rising-market / terminal green.
+        signal: "rgb(var(--c-signal) / <alpha-value>)",
         accent: {
           DEFAULT: "rgb(var(--c-accent) / <alpha-value>)",
           glow: "#f87171",

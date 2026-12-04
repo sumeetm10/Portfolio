@@ -46,7 +46,7 @@ export default function Intermission() {
             scale: 0,
             opacity: 0,
             duration: 0.5,
-            ease: "back.out(1.7)",
+            ease: "power3.out",
             // immediateRender:false → dots stay visible until the trigger
             // actually fires. If ScrollTrigger never runs (edge timing,
             // trigger skipped), the grid is still shown rather than stuck
@@ -58,7 +58,7 @@ export default function Intermission() {
         )
         .from(
           ".inter-ball",
-          { scale: 0, duration: 0.6, ease: "back.out(2)", immediateRender: false },
+          { scale: 0, duration: 0.6, ease: "power3.out", immediateRender: false },
           "-=0.4"
         );
 

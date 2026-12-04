@@ -201,8 +201,8 @@ export default function Hero() {
       <div className="hero-content hero-parallax relative z-10 max-w-7xl mx-auto px-6 lg:px-10 w-full pt-32 pb-20">
         <div className="hero-eyebrow inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-line bg-bg-soft/50 backdrop-blur-sm text-xs font-mono text-ink-muted mb-8">
           <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-60" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-signal opacity-60" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-signal" />
           </span>
           Available for freelance · Based in {siteConfig.location}
         </div>

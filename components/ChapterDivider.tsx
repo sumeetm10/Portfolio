@@ -55,7 +55,7 @@ export default function ChapterDivider({ id, act, numeral, title, sub }: Props) 
         )
         .from(
           ".divider-diamond",
-          { scale: 0, rotation: 180, duration: 0.6, ease: "back.out(2)" },
+          { scale: 0, rotation: 180, duration: 0.6, ease: "power3.out" },
           "-=0.55"
         )
         .from(".divider-sub", { opacity: 0, y: 12, duration: 0.5 }, "-=0.3");

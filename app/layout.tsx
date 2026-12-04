@@ -3,7 +3,6 @@ import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { siteConfig, jsonLd } from "@/lib/data";
 import SmoothScroll from "@/components/SmoothScroll";
-import CustomCursor from "@/components/CustomCursor";
 import Navbar from "@/components/Navbar";
 import ScrollProgress from "@/components/ScrollProgress";
 import Terminal from "@/components/Terminal";
@@ -92,10 +91,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="font-sans bg-bg text-ink antialiased noise has-custom-cursor">
+      <body className="font-sans bg-bg text-ink antialiased noise">
         <SmoothScroll>
           <ScrollProgress />
-          <CustomCursor />
           <Navbar />
           {children}
           <Terminal />

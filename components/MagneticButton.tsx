@@ -40,8 +40,8 @@ export default function MagneticButton({
     const fineHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     if (!fineHover) return;
 
-    const setX = gsap.quickTo(el, "x", { duration: 0.6, ease: "elastic.out(1, 0.4)" });
-    const setY = gsap.quickTo(el, "y", { duration: 0.6, ease: "elastic.out(1, 0.4)" });
+    const setX = gsap.quickTo(el, "x", { duration: 0.6, ease: "power3.out" });
+    const setY = gsap.quickTo(el, "y", { duration: 0.6, ease: "power3.out" });
 
     const onMove = (e: MouseEvent) => {
       const rect = el.getBoundingClientRect();

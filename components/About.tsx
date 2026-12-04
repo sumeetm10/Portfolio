@@ -89,7 +89,7 @@ export default function About() {
         duration: 0.6,
         stagger: 0.1,
         delay: 0.6,
-        ease: "back.out(2)",
+        ease: "power3.out",
         scrollTrigger: { trigger: ".about-photo", start: "top 85%" },
       });
 
@@ -101,7 +101,7 @@ export default function About() {
         y: () => gsap.utils.random(30, 60),
         duration: 0.9,
         stagger: 0.15,
-        ease: "back.out(1.6)",
+        ease: "power3.out",
         delay: 0.4,
         scrollTrigger: { trigger: ".photo-composition", start: "top 75%" },
       });
@@ -317,7 +317,7 @@ export default function About() {
 
           <FloatingChip
             className="absolute bottom-[2%] left-2 sm:-left-4"
-            icon={<Sparkles size={12} className="text-accent" />}
+            icon={<Sparkles size={12} className="text-signal" />}
             eyebrow="Status"
             label="Open to freelance"
             sublabel="Replies in ~24h"
@@ -334,7 +334,7 @@ export default function About() {
             <div key={s.label} className="about-stat">
               {number !== null ? (
                 <div
-                  className="font-display text-4xl md:text-5xl font-medium text-ink tabular-nums"
+                  className="font-display text-4xl md:text-5xl font-medium text-signal tabular-nums"
                   data-counter
                   data-target={number}
                   data-suffix={suffix}
@@ -342,7 +342,7 @@ export default function About() {
                   0{suffix}
                 </div>
               ) : (
-                <div className="font-display text-4xl md:text-5xl font-medium text-ink">
+                <div className="font-display text-4xl md:text-5xl font-medium text-signal">
                   {s.value}
                 </div>
               )}
@@ -383,8 +383,8 @@ function FloatingChip({
       <div className="flex items-center gap-1.5 mb-1">
         {pulse && (
           <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-60" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-signal opacity-60" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-signal" />
           </span>
         )}
         {icon}

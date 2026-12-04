@@ -93,7 +93,7 @@ export default function ThemeToggle({ className }: { className?: string }) {
       gsap.fromTo(
         iconRef.current,
         { rotation: 0, scale: 1 },
-        { rotation: 360, scale: 1, duration: 0.6, ease: "back.out(1.6)" }
+        { rotation: 360, scale: 1, duration: 0.6, ease: "power3.out" }
       );
     }
     setTheme(next, { x: r.left + r.width / 2, y: r.top + r.height / 2 });

@@ -110,13 +110,8 @@ export default function Navbar() {
   );
 
   // -------------------------------------------------------------------
-  // Compact ⇄ Expanded transition (the COMIC BOUNCE)
-  //
-  // Three-step squash-and-stretch:
-  //   1. Squash on the axis we're shrinking along (scaleY)
-  //   2. Tween the actual dimensions with elastic.out for overshoot
-  //   3. Children (brand text, resume button, CTA) ease into place
-  //      with their own slightly-delayed back.out / power2 tweens
+  // Compact ⇄ Expanded transition — one smooth slide. Pill, padding and
+  // children all share the same ease and duration so they move together.
   // -------------------------------------------------------------------
   useEffect(() => {
     // On the very first effect run (mount), the inline styles already match
@@ -134,44 +129,26 @@ export default function Navbar() {
     if (!pill || !inner) return;
 
     const target = scrolled ? STATES.compact : STATES.expanded;
-    const tl = gsap.timeline();
+    const EASE = "power2.inOut";
+    const DUR = 0.6;
 
-    // 1. Squash — quick anticipation. overwrite: "auto" so rapid scrolls
-    //    don't queue conflicting tweens on the same properties.
-    tl.to(pill, {
-      scaleY: scrolled ? 0.72 : 0.86,
-      scaleX: scrolled ? 1.02 : 0.98,
-      duration: 0.14,
-      ease: "power2.in",
+    // One smooth slide into the target shape. overwrite: "auto" so rapid
+    // scrolls hand off cleanly instead of queueing conflicting tweens.
+    gsap.to(pill, {
+      maxWidth: target.maxWidth,
+      height: target.height,
+      marginTop: target.marginTop,
+      borderRadius: target.borderRadius,
+      duration: DUR,
+      ease: EASE,
       overwrite: "auto",
     });
 
-    // 2. Bounce into final dimensions
-    tl.to(
-      pill,
-      {
-        maxWidth: target.maxWidth,
-        height: target.height,
-        marginTop: target.marginTop,
-        borderRadius: target.borderRadius,
-        scaleX: 1,
-        scaleY: 1,
-        duration: 0.65,
-        ease: scrolled
-          ? "elastic.out(1.15, 0.5)"
-          : "elastic.out(1, 0.55)",
-        overwrite: "auto",
-      },
-      ">-0.02"
-    );
-
-    // 3. Inner padding follows
     gsap.to(inner, {
       paddingLeft: target.paddingX,
       paddingRight: target.paddingX,
-      duration: 0.5,
-      ease: "power3.out",
-      delay: 0.05,
+      duration: DUR,
+      ease: EASE,
       overwrite: "auto",
     });
 
@@ -181,14 +158,13 @@ export default function Navbar() {
         opacity: scrolled ? 0 : 1,
         maxWidth: scrolled ? 0 : 100,
         marginLeft: scrolled ? 0 : 8,
-        duration: 0.4,
-        ease: scrolled ? "power3.in" : "back.out(1.7)",
-        delay: scrolled ? 0 : 0.15,
+        duration: DUR,
+        ease: EASE,
         overwrite: "auto",
       });
     }
 
-    // Resume button — collapse out of the compact pill, pop back when expanded
+    // Resume button — slides closed in the compact pill
     if (resumeBtn) {
       gsap.to(resumeBtn, {
         opacity: scrolled ? 0 : 1,
@@ -196,10 +172,8 @@ export default function Navbar() {
         paddingLeft: scrolled ? 0 : 16,
         paddingRight: scrolled ? 0 : 16,
         marginRight: scrolled ? -8 : 0,
-        scale: scrolled ? 0.6 : 1,
-        duration: scrolled ? 0.35 : 0.5,
-        ease: scrolled ? "back.in(1.7)" : "back.out(1.7)",
-        delay: scrolled ? 0 : 0.2,
+        duration: DUR,
+        ease: EASE,
         overwrite: "auto",
       });
     }
@@ -212,9 +186,8 @@ export default function Navbar() {
         paddingTop: scrolled ? 6 : 8,
         paddingBottom: scrolled ? 6 : 8,
         fontSize: scrolled ? 12 : 14,
-        duration: 0.4,
-        ease: "power3.out",
-        delay: 0.1,
+        duration: DUR,
+        ease: EASE,
         overwrite: "auto",
       });
     }
@@ -233,11 +206,11 @@ export default function Navbar() {
 
     const setX = gsap.quickTo(el, "x", {
       duration: 0.5,
-      ease: "elastic.out(1, 0.5)",
+      ease: "power3.out",
     });
     const setY = gsap.quickTo(el, "y", {
       duration: 0.5,
-      ease: "elastic.out(1, 0.5)",
+      ease: "power3.out",
     });
 
     const onMove = (e: MouseEvent) => {
