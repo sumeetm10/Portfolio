@@ -58,8 +58,8 @@ export const about = {
     "When I'm not at work or in class, I'm experimenting with Rust and Kubernetes, or building side projects to learn out loud.",
   ],
   stats: [
-    { value: "8+", label: "Months in production" },
-    { value: "10+", label: "Features shipped" },
+    { value: "1+", label: "Year in production" },
+    { value: "50+", label: "Features shipped" },
     { value: "3+", label: "Years coding" },
     { value: "∞", label: "Curiosity" },
   ],
