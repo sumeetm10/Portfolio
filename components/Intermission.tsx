@@ -6,6 +6,7 @@ import { gsap } from "gsap";
 import { Draggable } from "gsap/Draggable";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MousePointer2, Hand } from "lucide-react";
+import { pauseWhenOffscreen } from "@/lib/pauseOffscreen";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(Draggable, ScrollTrigger);
@@ -46,7 +47,7 @@ export default function Intermission() {
             scale: 0,
             opacity: 0,
             duration: 0.5,
-            ease: "back.out(1.7)",
+            ease: "power3.out",
             // immediateRender:false → dots stay visible until the trigger
             // actually fires. If ScrollTrigger never runs (edge timing,
             // trigger skipped), the grid is still shown rather than stuck
@@ -58,7 +59,7 @@ export default function Intermission() {
         )
         .from(
           ".inter-ball",
-          { scale: 0, duration: 0.6, ease: "back.out(2)", immediateRender: false },
+          { scale: 0, duration: 0.6, ease: "power3.out", immediateRender: false },
           "-=0.4"
         );
 
@@ -70,6 +71,7 @@ export default function Intermission() {
         yoyo: true,
         ease: "sine.inOut",
       });
+      pauseWhenOffscreen(ref.current, [pulse]);
 
       // Draggable ball with elastic spring-back to origin
       let drag: Draggable | undefined;

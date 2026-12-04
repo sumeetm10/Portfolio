@@ -39,7 +39,7 @@ export default function Skills() {
         scale: 0.85,
         duration: 0.5,
         stagger: 0.02,
-        ease: "back.out(1.7)",
+        ease: "power3.out",
         scrollTrigger: {
           trigger: ".skills-grid",
           start: "top 70%",

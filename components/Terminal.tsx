@@ -557,7 +557,7 @@ export default function Terminal() {
               className="flex items-center gap-2 px-4 py-3 border-t border-line bg-bg-soft/40 font-mono text-[13px]"
               onClick={() => inputRef.current?.focus()}
             >
-              <span className="text-accent select-none whitespace-pre">{PROMPT}</span>
+              <span className="text-signal select-none whitespace-pre">{PROMPT}</span>
               <input
                 ref={inputRef}
                 type="text"
@@ -568,7 +568,7 @@ export default function Terminal() {
                 autoComplete="off"
                 autoCapitalize="off"
                 autoCorrect="off"
-                className="flex-1 bg-transparent outline-none border-0 text-ink placeholder:text-ink-subtle caret-accent"
+                className="flex-1 bg-transparent outline-none border-0 text-ink placeholder:text-ink-subtle caret-signal"
                 placeholder="type 'help' and press enter"
               />
             </div>
@@ -586,7 +586,7 @@ function LineView({ line }: { line: Line }) {
   if (line.kind === "input") {
     return (
       <div className="flex gap-2 whitespace-pre-wrap break-words">
-        <span className="text-accent select-none">{PROMPT}</span>
+        <span className="text-signal select-none">{PROMPT}</span>
         <span className="text-ink">{line.text}</span>
       </div>
     );

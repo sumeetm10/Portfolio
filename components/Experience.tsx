@@ -47,7 +47,7 @@ export default function Experience() {
         gsap.from(dot, {
           scale: 0,
           duration: 0.5,
-          ease: "back.out(2)",
+          ease: "power3.out",
           scrollTrigger: {
             trigger: dot,
             start: "top 75%",
@@ -90,7 +90,7 @@ export default function Experience() {
 
             <div className="grid md:grid-cols-12 gap-6">
               <div className="md:col-span-3">
-                <div className="text-xs font-mono uppercase tracking-widest text-accent">
+                <div className="text-xs font-mono uppercase tracking-widest text-signal">
                   {entry.period}
                 </div>
                 <div className="text-sm text-ink-subtle mt-1">{entry.location}</div>

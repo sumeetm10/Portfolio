@@ -18,6 +18,7 @@
   --c-ink-subtle: 113 113 122;
   --c-ink-dim: 82 82 91;
   --c-accent: 239 68 68;
+  --c-signal: 74 222 128; /* #4ADE80 */
   --line-alpha: 0.08;
   --grad-mid: #fca5a5;
   --scroll-thumb: #1f1f28;
@@ -32,6 +33,7 @@ html.light {
   --c-ink-muted: 72 72 80;
   --c-ink-subtle: 105 105 115;
   --c-ink-dim: 161 161 170;
+  --c-signal: 22 163 74; /* #16A34A — readable on white */
   --c-accent: 220 38 38; /* deeper red — keeps text-accent legible on white */
   --line-alpha: 0.1;
   --grad-mid: #f87171;
@@ -116,14 +118,6 @@ html.lenis body {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #ef4444;
-}
-
-/* Hide default cursor on devices with custom cursor */
-@media (hover: hover) and (pointer: fine) {
-  .has-custom-cursor,
-  .has-custom-cursor * {
-    cursor: none !important;
-  }
 }
 
 /* Utility — gradient text */
@@ -239,8 +233,3 @@ html.lenis body {
   }
 }
 
-/* Custom cursor: difference-blend inverts red to cyan on light backgrounds,
-   so draw it normally in light mode. */
-html.light .ss-cursor {
-  mix-blend-mode: normal;
-}

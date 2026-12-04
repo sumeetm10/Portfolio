@@ -8,6 +8,7 @@ import { ArrowDown, Github, Linkedin, Mail } from "lucide-react";
 import { siteConfig } from "@/lib/data";
 import MagneticButton from "./MagneticButton";
 import EmberField from "./EmberField";
+import { pauseWhenOffscreen } from "@/lib/pauseOffscreen";
 import { INTRO_DONE_EVENT } from "./CinematicIntro";
 
 /**
@@ -132,7 +133,7 @@ export default function Hero() {
       }
 
       // Aurora drift — slow looping gradient blob
-      gsap.to(".aurora-a", {
+      const auroraA = gsap.to(".aurora-a", {
         x: 60,
         y: -40,
         duration: 14,
@@ -140,7 +141,7 @@ export default function Hero() {
         yoyo: true,
         ease: "sine.inOut",
       });
-      gsap.to(".aurora-b", {
+      const auroraB = gsap.to(".aurora-b", {
         x: -80,
         y: 50,
         duration: 18,
@@ -148,6 +149,8 @@ export default function Hero() {
         yoyo: true,
         ease: "sine.inOut",
       });
+
+      pauseWhenOffscreen(containerRef.current, [auroraA, auroraB]);
 
       // Parallax on scroll
       gsap.to(".hero-parallax", {
@@ -201,8 +204,8 @@ export default function Hero() {
       <div className="hero-content hero-parallax relative z-10 max-w-7xl mx-auto px-6 lg:px-10 w-full pt-32 pb-20">
         <div className="hero-eyebrow inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-line bg-bg-soft/50 backdrop-blur-sm text-xs font-mono text-ink-muted mb-8">
           <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-60" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-signal opacity-60" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-signal" />
           </span>
           Available for freelance · Based in {siteConfig.location}
         </div>
