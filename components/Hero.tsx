@@ -55,12 +55,20 @@ export default function Hero() {
         paused: introPending,
       });
 
+      // When the intro plays, its title flies into the hero name position
+      // and hands over — so the name must not replay its own reveal. Keep it
+      // hidden until the handoff, then show it instantly.
+      const NAME_CHARS = ".name-line-1 .char, .name-line-2 .char";
+      if (introPending) gsap.set(NAME_CHARS, { opacity: 0 });
+
       tl.from(".hero-eyebrow", {
         y: 16,
         opacity: 0,
         duration: 0.7,
-      })
-        .from(
+      });
+
+      if (!introPending) {
+        tl.from(
           ".name-line-1 .char",
           {
             yPercent: 120,
@@ -81,8 +89,10 @@ export default function Hero() {
             ease: "expo.out",
           },
           "-=0.95"
-        )
-        .from(
+        );
+      }
+
+      tl.from(
           ".role-line",
           {
             opacity: 0,
@@ -125,6 +135,7 @@ export default function Hero() {
       let fallback: ReturnType<typeof setTimeout> | undefined;
       const release = () => {
         if (fallback) clearTimeout(fallback);
+        gsap.set(NAME_CHARS, { opacity: 1 });
         tl.play();
       };
       if (introPending) {
@@ -215,7 +226,7 @@ export default function Hero() {
             <SplitText className="name-line-1 block">Sumeet</SplitText>
           </span>
           <span className="block overflow-hidden">
-            <SplitText className="name-line-2 block text-gradient">
+            <SplitText className="name-line-2 block text-accent">
               Shrestha.
             </SplitText>
           </span>
