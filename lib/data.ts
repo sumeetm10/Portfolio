@@ -12,7 +12,7 @@ export const siteConfig = {
   description:
     "Senior Developer at NepseTrading. I build fast, reliable web platforms — real-time data feeds, interactive charts, and full-stack applications with Next.js, NestJS, and Postgres.",
   // Production domain — drives metadata, OG, canonical, sitemap, robots, JSON-LD
-  url: "https://shresthasumeet.com.np",
+  url: "https://www.shresthasumeet.com.np",
   ogImage: "/og.png",
   location: "Kathmandu, Nepal",
   email: "sthasumit676@gmail.com",
