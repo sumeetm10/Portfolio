@@ -7,6 +7,8 @@
 //   3. Done — sitemap, blog index, and home preview pick it up automatically
 // =============================================================
 
+import dailyIndex from "@/content/daily/index.json";
+
 export interface BlogPostMeta {
   slug: string;
   title: string;
@@ -16,6 +18,8 @@ export interface BlogPostMeta {
   readingTime: string;
   tags: string[];
   category: string;
+  /** true for the auto-generated daily tech digest posts */
+  daily?: boolean;
 }
 
 export const posts: BlogPostMeta[] = [
@@ -52,8 +56,11 @@ export const posts: BlogPostMeta[] = [
 ];
 
 export function getAllPosts(): BlogPostMeta[] {
-  // Newest first
-  return [...posts].sort((a, b) => (a.date < b.date ? 1 : -1));
+  // Hand-written posts + auto-generated daily digests, newest first.
+  // Daily posts are written by scripts/generate-daily-post.mjs into
+  // content/daily/ (metadata in index.json, body in <slug>.json).
+  const daily = (dailyIndex as BlogPostMeta[]).map((p) => ({ ...p, daily: true }));
+  return [...posts, ...daily].sort((a, b) => (a.date < b.date ? 1 : -1));
 }
 
 export function getRecentPosts(limit = 3): BlogPostMeta[] {
@@ -61,7 +68,7 @@ export function getRecentPosts(limit = 3): BlogPostMeta[] {
 }
 
 export function getPost(slug: string): BlogPostMeta | undefined {
-  return posts.find((p) => p.slug === slug);
+  return getAllPosts().find((p) => p.slug === slug);
 }
 
 /**

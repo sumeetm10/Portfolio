@@ -1,0 +1,16 @@
+[
+  {
+    "slug": "tech-digest-2026-12-07",
+    "title": "LLM UI smells, agent memory, and cryptogram puzzles",
+    "excerpt": "A daily digest covering LLM UI design patterns, agent memory architectures, hardware export investigations, math models, and window cryptograms.",
+    "date": "2026-12-07",
+    "readingTime": "2 min read",
+    "tags": [
+      "ai",
+      "security",
+      "development",
+      "cryptography"
+    ],
+    "category": "Daily Digest"
+  }
+]
