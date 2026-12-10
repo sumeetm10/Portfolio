@@ -35,7 +35,7 @@ export default function Hero() {
   const containerRef = useRef<HTMLElement>(null);
 
   useGSAP(
-    () => {
+    (_context, contextSafe) => {
       gsap.registerPlugin(ScrollTrigger);
 
       // If the CinematicIntro is about to play (first visit this session),
@@ -58,8 +58,14 @@ export default function Hero() {
       // When the intro plays, its title flies into the hero name position
       // and hands over — so the name must not replay its own reveal. Keep it
       // hidden until the handoff, then show it instantly.
-      const NAME_CHARS = ".name-line-1 .char, .name-line-2 .char";
-      if (introPending) gsap.set(NAME_CHARS, { opacity: 0 });
+      // Resolve the letters to real elements now, inside this context. The
+      // release below runs from the intro timeline's onComplete, where GSAP
+      // scopes selector strings to the intro overlay: a selector there would
+      // match nothing and leave the name hidden.
+      const nameChars = gsap.utils.toArray<HTMLElement>(
+        ".name-line-1 .char, .name-line-2 .char"
+      );
+      if (introPending) gsap.set(nameChars, { opacity: 0 });
 
       tl.from(".hero-eyebrow", {
         y: 16,
@@ -132,12 +138,15 @@ export default function Hero() {
 
       // Release the entrance when the intro's curtain lifts — with a
       // safety fallback in case the event never arrives.
+      // contextSafe: the intro fires this from its own timeline callback.
+      // Without it, the set below would be recorded in the INTRO's GSAP
+      // context and undone when the intro unmounts, hiding the name again.
       let fallback: ReturnType<typeof setTimeout> | undefined;
-      const release = () => {
+      const release = contextSafe!(() => {
         if (fallback) clearTimeout(fallback);
-        gsap.set(NAME_CHARS, { opacity: 1 });
+        gsap.set(nameChars, { opacity: 1 });
         tl.play();
-      };
+      });
       if (introPending) {
         window.addEventListener(INTRO_DONE_EVENT, release, { once: true });
         fallback = setTimeout(release, 4500);

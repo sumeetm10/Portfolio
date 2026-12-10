@@ -159,7 +159,7 @@ export default function ScrollFilm({ videoSrc }: { videoSrc?: string }) {
   );
 
   return (
-    <section ref={ref} aria-label="Prologue film" className="force-dark relative bg-black isolate">
+    <section ref={ref} aria-label="Prologue film" className="relative bg-bg isolate">
       <div className="film-pin relative h-screen overflow-hidden">
         {/* Optional scrubbed video layer */}
         {videoSrc && (
@@ -177,8 +177,8 @@ export default function ScrollFilm({ videoSrc }: { videoSrc?: string }) {
         {/* Stage — everything scales slightly at the end */}
         <div className="film-stage absolute inset-0">
           {/* Crosshair lines */}
-          <div className="film-cross-h absolute top-1/2 left-0 right-0 h-px bg-white/10 origin-center" />
-          <div className="film-cross-v absolute left-1/2 top-0 bottom-0 w-px bg-white/10 origin-center" />
+          <div className="film-cross-h absolute top-1/2 left-0 right-0 h-px bg-ink/10 origin-center" />
+          <div className="film-cross-v absolute left-1/2 top-0 bottom-0 w-px bg-ink/10 origin-center" />
 
           {/* Dashed circle */}
           <div className="film-circle absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[42vmin] w-[42vmin] rounded-full border border-dashed border-accent/40" />
@@ -207,7 +207,7 @@ export default function ScrollFilm({ videoSrc }: { videoSrc?: string }) {
               <span className="s2 absolute inset-0 grid place-items-center overflow-hidden whitespace-nowrap text-[9vw]">
                 <Chars text="HAS A STORY." />
               </span>
-              <span className="s3 grid place-items-center overflow-hidden whitespace-nowrap text-[9vw] text-gradient">
+              <span className="s3 grid place-items-center overflow-hidden whitespace-nowrap text-[9vw] text-accent">
                 <Chars text="THIS ONE'S MINE." />
               </span>
             </h2>
@@ -230,7 +230,7 @@ export default function ScrollFilm({ videoSrc }: { videoSrc?: string }) {
         </div>
 
         {/* Seekbar */}
-        <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-white/10">
+        <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-ink/10">
           <div ref={seekRef} className="h-full w-full origin-left bg-accent" style={{ transform: "scaleX(0)" }} />
         </div>
         <div className="absolute bottom-5 left-1/2 -translate-x-1/2 font-mono text-[10px] uppercase tracking-[0.3em] text-ink-subtle">
