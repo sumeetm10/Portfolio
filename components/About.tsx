@@ -251,7 +251,7 @@ export default function About() {
             style={{ transformStyle: "preserve-3d" }}
           >
             <Image
-              src={siteConfig.avatar}
+              src={siteConfig.portrait}
               alt={`${siteConfig.name} — ${siteConfig.role}`}
               fill
               sizes="(max-width: 1024px) 100vw, 40vw"

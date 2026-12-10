@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -71,7 +72,11 @@ export default function Hero() {
         y: 16,
         opacity: 0,
         duration: 0.7,
-      });
+      }).from(
+        ".hero-photo",
+        { opacity: 0, x: 40, scale: 0.96, duration: 1.2, ease: "expo.out" },
+        0.2
+      );
 
       if (!introPending) {
         tl.from(
@@ -220,6 +225,25 @@ export default function Hero() {
 
       {/* Radial top glow */}
       <div className="pointer-events-none absolute inset-0 bg-radial-fade" />
+
+      {/* Portrait — transparent cutout standing on the bottom edge, with a red
+          glow behind it. Large screens only, so the headline keeps the full
+          width on phones and tablets. */}
+      <figure className="hero-photo pointer-events-none absolute bottom-0 right-[3%] z-[5] hidden lg:block h-[86%] max-h-[820px]">
+        <div
+          aria-hidden
+          className="absolute left-1/2 top-[30%] -translate-x-1/2 h-[70%] w-[95%] rounded-full bg-accent/30 blur-[90px]"
+        />
+        <Image
+          src={siteConfig.portrait}
+          alt={`${siteConfig.name}, full-stack developer in Kathmandu`}
+          width={870}
+          height={1400}
+          priority
+          sizes="(min-width: 1024px) 540px, 0px"
+          className="relative h-full w-auto object-contain object-bottom [filter:drop-shadow(0_0_28px_rgb(var(--c-accent)/0.45))_drop-shadow(0_0_2px_rgb(var(--c-accent)/0.6))]"
+        />
+      </figure>
 
       <div className="hero-content hero-parallax relative z-10 max-w-7xl mx-auto px-6 lg:px-10 w-full pt-32 pb-20">
         <div className="hero-eyebrow inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-line bg-bg-soft/50 backdrop-blur-sm text-xs font-mono text-ink-muted mb-8">
