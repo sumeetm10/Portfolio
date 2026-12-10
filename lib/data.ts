@@ -15,7 +15,6 @@ export const siteConfig = {
     "Sumeet Shrestha (Sumit Shrestha) — Senior Developer at NepseTrading in Kathmandu, Nepal. I build fast, reliable web platforms — real-time data feeds, interactive charts, and full-stack applications with Next.js, NestJS, and Postgres.",
   // Production domain — drives metadata, OG, canonical, sitemap, robots, JSON-LD
   url: "https://www.shresthasumeet.com.np",
-  ogImage: "/og.png",
   location: "Kathmandu, Nepal",
   email: "sthasumit676@gmail.com",
   avatar: "https://avatars.githubusercontent.com/u/245657544?v=4",
