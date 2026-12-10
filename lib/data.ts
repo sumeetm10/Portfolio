@@ -190,6 +190,8 @@ export const projects = [
       "Production-grade auth, rate limiting, and observability",
     ],
     liveUrl: "https://nepsetrading.com",
+    // Short muted clip of the live site: /videos/<name>.mp4 + .jpg poster
+    video: "/videos/nepsetrading" as string | null,
     repoUrl: null,
     featured: true,
     category: "Production",
@@ -209,6 +211,8 @@ export const projects = [
       "20 WebMCP tools live on stable Chrome, no flags required",
     ],
     liveUrl: "https://sumeetm10.github.io/wired-future/",
+    // Short muted clip of the live site: /videos/<name>.mp4 + .jpg poster
+    video: "/videos/wired-future" as string | null,
     repoUrl: "https://github.com/sumeetm10/wired-future",
     featured: true,
     category: "Hackathon",
@@ -228,6 +232,8 @@ export const projects = [
       "Per-user progress tracking across subjects",
     ],
     liveUrl: "https://learnify-next.vercel.app",
+    // Short muted clip of the live site: /videos/<name>.mp4 + .jpg poster
+    video: "/videos/learnify" as string | null,
     repoUrl: "https://github.com/sumeetm10/learnify-next",
     featured: true,
     category: "Side Project",
@@ -247,6 +253,8 @@ export const projects = [
       "Redundant cron triggers so a skipped run never misses a post",
     ],
     liveUrl: null,
+    // Short muted clip of the live site: /videos/<name>.mp4 + .jpg poster
+    video: null as string | null,
     repoUrl: "https://github.com/sumeetm10/geo-shorts",
     featured: false,
     category: "Automation",
@@ -266,6 +274,8 @@ export const projects = [
       "Two-day publishing cycle on GitHub Actions",
     ],
     liveUrl: null,
+    // Short muted clip of the live site: /videos/<name>.mp4 + .jpg poster
+    video: null as string | null,
     repoUrl: "https://github.com/sumeetm10/storytime-ink",
     featured: false,
     category: "Automation",
@@ -285,6 +295,8 @@ export const projects = [
       "Two scheduled posts a day via GitHub Actions",
     ],
     liveUrl: null,
+    // Short muted clip of the live site: /videos/<name>.mp4 + .jpg poster
+    video: null as string | null,
     repoUrl: "https://github.com/sumeetm10/human-manual",
     featured: false,
     category: "Automation",
@@ -304,28 +316,11 @@ export const projects = [
       "Safety rails: dry-run flag and typed double confirmation",
     ],
     liveUrl: null,
+    // Short muted clip of the live site: /videos/<name>.mp4 + .jpg poster
+    video: null as string | null,
     repoUrl: "https://github.com/sumeetm10/Announcement",
     featured: false,
     category: "Tooling",
-  },
-  {
-    slug: "jw-landscaping",
-    name: "J&W Landscaping",
-    tagline: "One-page business site concept with motion and a before/after gallery.",
-    description:
-      "Website mockup for a landscaping business — responsive one-pager with Motion animations, a before/after photo gallery, a scripted image-processing pipeline, and data-driven content.",
-    role: "Freelance",
-    year: "2026",
-    tech: ["React", "TypeScript", "Vite", "Tailwind v4", "Motion"],
-    highlights: [
-      "Before/after gallery from a scripted image pipeline",
-      "Verified at 1440 / 768 / 375 / 320 breakpoints",
-      "All business content driven from one data file",
-    ],
-    liveUrl: "https://jw-landscaping.vercel.app",
-    repoUrl: "https://github.com/sumeetm10/jw-landscaping",
-    featured: false,
-    category: "Client Work",
   },
   {
     slug: "dashboard-ui",
@@ -342,6 +337,8 @@ export const projects = [
       "Clean, accessible design system",
     ],
     liveUrl: null,
+    // Short muted clip of the live site: /videos/<name>.mp4 + .jpg poster
+    video: null as string | null,
     repoUrl: "https://github.com/sumeetm10/dashboard_ui",
     featured: false,
     category: "Side Project",
