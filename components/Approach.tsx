@@ -208,10 +208,10 @@ export default function Approach() {
   );
 
   return (
-    <section ref={ref} id="approach" className="force-dark relative bg-black isolate">
+    <section ref={ref} id="approach" className="relative bg-bg isolate">
       <div className="pin-wrap relative h-screen overflow-hidden">
         {/* Deep space gradient */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black via-[#020207] to-black" />
+        <div className="absolute inset-0 bg-gradient-to-b from-bg via-bg-soft to-bg" />
 
         {/* Flowing fluid backdrop — procedural "video" replacement */}
         <FluidBackdrop />
@@ -221,7 +221,7 @@ export default function Approach() {
           {stars.map((s, i) => (
             <div
               key={i}
-              className={`absolute rounded-full bg-white ${s.twinkle ? "animate-pulse-soft" : ""}`}
+              className={`absolute rounded-full bg-ink ${s.twinkle ? "animate-pulse-soft" : ""}`}
               style={{
                 left: `${s.x}%`,
                 top: `${s.y}%`,
@@ -235,7 +235,7 @@ export default function Approach() {
 
         {/* Watermark */}
         <div className="approach-watermark absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
-          <span className="font-display font-bold text-[22vw] leading-none tracking-tighter text-white/[0.025] whitespace-nowrap">
+          <span className="font-display font-bold text-[22vw] leading-none tracking-tighter text-ink/[0.035] whitespace-nowrap">
             {"//SUMEET©"}
           </span>
         </div>
@@ -277,8 +277,8 @@ export default function Approach() {
                 id={`approach-card-${i}`}
                 className={`absolute left-1/2 top-1/2 w-[clamp(280px,42vw,520px)] p-6 md:p-9 rounded-2xl border backdrop-blur-md shadow-2xl
                   ${isBefore
-                    ? "bg-zinc-900/50 border-zinc-700/40 shadow-zinc-950/40"
-                    : "bg-red-950/40 border-red-500/40 shadow-red-900/30"}`}
+                    ? "bg-bg-soft/80 border-line shadow-black/10"
+                    : "bg-accent/[0.07] border-accent/40 shadow-accent/10"}`}
                 style={{
                   transform: `translate(-50%, -50%) translateY(var(--card-y, ${initialY}vh)) translateX(${pos.x}px) rotate(${pos.rot}deg) scale(var(--card-scale, 0.65))`,
                   opacity: 0.2,
@@ -288,14 +288,14 @@ export default function Approach() {
                 <div className="flex items-center justify-between mb-4">
                   <span
                     className={`font-mono text-[10px] uppercase tracking-[0.25em] ${
-                      isBefore ? "text-zinc-400" : "text-red-400"
+                      isBefore ? "text-ink-subtle" : "text-accent"
                     }`}
                   >
                     {isBefore ? "Without me" : "With me"}
                   </span>
                   <span
                     className={`font-mono text-xs font-medium ${
-                      isBefore ? "text-zinc-400" : "text-red-400"
+                      isBefore ? "text-ink-subtle" : "text-accent"
                     }`}
                   >
                     [{card.num}]
@@ -313,7 +313,7 @@ export default function Approach() {
                 {!isBefore && (
                   <span
                     aria-hidden
-                    className="absolute -top-px -right-px h-6 w-6 border-t-2 border-r-2 border-red-400 rounded-tr-2xl"
+                    className="absolute -top-px -right-px h-6 w-6 border-t-2 border-r-2 border-accent rounded-tr-2xl"
                   />
                 )}
               </article>

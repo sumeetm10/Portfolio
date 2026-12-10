@@ -111,7 +111,7 @@ export default function FluidBackdrop() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.55) 80%)",
+            "radial-gradient(ellipse at center, transparent 30%, rgb(var(--c-bg) / 0.55) 80%)",
         }}
       />
     </div>
