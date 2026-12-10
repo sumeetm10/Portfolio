@@ -15,7 +15,6 @@
 // =============================================================
 
 import { readFile, writeFile, mkdir } from "node:fs/promises";
-import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -208,7 +207,15 @@ async function main() {
   const bodyFile = path.join(DAILY_DIR, `${slug}.json`);
 
   await mkdir(DAILY_DIR, { recursive: true });
-  const index = existsSync(INDEX_FILE) ? JSON.parse(await readFile(INDEX_FILE, "utf8")) : [];
+  // Read directly (no exists-then-read check, which is a race): a missing
+  // file just means no posts yet.
+  let index = [];
+  try {
+    index = JSON.parse(await readFile(INDEX_FILE, "utf8"));
+  } catch (e) {
+    if (e.code !== "ENOENT") throw e;
+  }
+  if (!Array.isArray(index)) throw new Error("content/daily/index.json is not an array");
 
   if (!force && index.some((p) => p.slug === slug)) {
     console.log(`already published: ${slug}`);
