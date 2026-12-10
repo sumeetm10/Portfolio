@@ -5,7 +5,6 @@ import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
 import Writing from "@/components/Writing";
 import Intermission from "@/components/Intermission";
-import Approach from "@/components/Approach";
 import Services from "@/components/Services";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
@@ -19,7 +18,7 @@ import { getRecentPosts } from "@/lib/blog";
 //   Opening title → Prologue (Hero)
 //   Act I   — The Person       (About, Skills, Experience)
 //   Act II  — The Work         (Projects, Writing)
-//   Act III — The Partnership  (Approach, Services)
+//   Act III — The Partnership  (Services)
 //   Epilogue                   (Contact)
 export default function Home() {
   const recentPosts = getRecentPosts(3);
@@ -65,7 +64,6 @@ export default function Home() {
         title="The Partnership"
         sub="What working together actually looks like"
       />
-      <Approach />
       <Services />
 
       <Contact />
