@@ -1,0 +1,30 @@
+[
+  {
+    "slug": "tech-digest-2026-12-10",
+    "title": "Encryption Cracks, Pirate Books, and Neural Network Weights",
+    "excerpt": "A developer-focused look at internet encryption vulnerabilities, AI data lawsuits, formal verification, and weight space models.",
+    "date": "2026-12-10",
+    "readingTime": "2 min read",
+    "tags": [
+      "security",
+      "ai",
+      "rust",
+      "machine-learning"
+    ],
+    "category": "Daily Digest"
+  },
+  {
+    "slug": "tech-digest-2026-12-07",
+    "title": "LLM UI smells, agent memory, and cryptogram puzzles",
+    "excerpt": "A daily digest covering LLM UI design patterns, agent memory architectures, hardware export investigations, math models, and window cryptograms.",
+    "date": "2026-12-07",
+    "readingTime": "2 min read",
+    "tags": [
+      "ai",
+      "security",
+      "development",
+      "cryptography"
+    ],
+    "category": "Daily Digest"
+  }
+]

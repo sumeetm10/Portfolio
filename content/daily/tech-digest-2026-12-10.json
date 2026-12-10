@@ -1,0 +1,53 @@
+{
+  "slug": "tech-digest-2026-12-10",
+  "date": "2026-12-10",
+  "intro": "Here is what caught my attention in tech today. Let us dive straight into the code and news.",
+  "items": [
+    {
+      "headline": "Internet encryption cracks exposed by AI",
+      "summary": "AI has exposed weaknesses in internet encryption, prompting the NSA to advise an immediate transition to post-quantum cryptography. Companies like Google and Mozilla are moving to drop vulnerable 256-bit curves as independent researchers warn of massive codebreaking risks.",
+      "why": "If your infrastructure relies on older elliptic curves, you will need to plan for urgent cryptographic migrations sooner than expected.",
+      "sourceTitle": "The internet needs new locks. Don't let NSA pick them",
+      "sourceUrl": "https://soghoian.net/blog/internet-needs-new-locks/",
+      "sourceHost": "soghoian.net",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50826306"
+    },
+    {
+      "headline": "Anthropic CEO approved torrenting books for AI training",
+      "summary": "Court filings reveal that Anthropic CEO Dario Amodei approved torrenting about five million books from the LibGen pirate library for AI training in 2021. Music publishers are suing the company for over $107 million and seeking to hold Amodei personally liable.",
+      "why": "It is a stark reminder of the legally precarious methods used to source training data during the early days of modern generative AI scaling.",
+      "sourceTitle": "Dario Amodei approved torrenting 5M books from LibGen, lawsuit filings say",
+      "sourceUrl": "https://twitter.com/i/trending/2130681329087906197",
+      "sourceHost": "twitter.com",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50826766"
+    },
+    {
+      "headline": "Anneal brings formal verification to Rust in Lean 4",
+      "summary": "Google's Anneal is a formal verifier built to extend Rust guarantees beyond memory safety and safe code into unsafe blocks and custom correctness properties. It takes your program, specification, and proof to produce a human-readable verification receipt.",
+      "why": "While currently alpha-grade, tools like this could eventually save us from chasing elusive bugs in high-concurrency Rust code.",
+      "sourceTitle": "Anneal – Formal verification for Rust programs in Lean 4",
+      "sourceUrl": "https://github.com/google/anneal",
+      "sourceHost": "github.com",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50818064"
+    },
+    {
+      "headline": "Air purifiers reduce student absences in Oakland schools",
+      "summary": "A study found that installing classroom air purifiers significantly decreased airborne bacteria and reduced student absences due to illness during infection surges. The project was executed through a partnership between the Oakland Unified School District and Protect/ED.",
+      "why": "Clean indoor air is a practical infrastructure win that directly cuts down on community sickness.",
+      "sourceTitle": "After Oakland installed classroom air purifiers, kids missed less school",
+      "sourceUrl": "https://oaklandside.org/2026/12/04/after-oakland-installed-classroom-air-purifiers-kids-missed-less-school/",
+      "sourceHost": "oaklandside.org",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50828982"
+    },
+    {
+      "headline": "Theta foundation model trains directly on neural network weights",
+      "summary": "Theta is a 3B-parameter foundation model trained directly on 50,000 open-weight neural networks from Hugging Face by treating weights as a data modality. It provides a smooth, differentiable latent space that lets you embed, compress, reconstruct, and optimize networks using gradients.",
+      "why": "Manipulating model weights directly via latent optimization instead of text-based prompts feels like a fascinating shift in how we handle ML architectures.",
+      "sourceTitle": "Theta – A foundation model trained on neural network weights directly",
+      "sourceUrl": "https://weightspacelabs.ai/theta/",
+      "sourceHost": "weightspacelabs.ai",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50823377"
+    }
+  ],
+  "takeaway": "Keep an eye on your crypto stack upgrades and watch how the legal pressure on AI training data pans out. Back to building."
+}

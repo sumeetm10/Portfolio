@@ -1,0 +1,91 @@
+# =============================================================================
+# Daily tech digest — writes one blog post a day and ships it.
+# =============================================================================
+# Every morning (07:00 Nepal time) this:
+#   1. runs scripts/generate-daily-post.mjs  (Hacker News top stories -> Gemini)
+#   2. checks the site still builds with the new post
+#   3. opens a pull request and turns on auto-merge
+# CI then runs on that PR like any other; when it goes green GitHub merges it
+# and Vercel redeploys. main's branch rules stay fully enforced.
+#
+# Needs two repository secrets (Settings -> Secrets and variables -> Actions):
+#   GEMINI_API_KEY  - writes the summaries
+#   BLOG_BOT_TOKEN  - a fine-grained personal access token for this repo with
+#                     "Contents: read & write" and "Pull requests: read & write".
+#                     A personal token is required because pull requests opened
+#                     with the built-in GITHUB_TOKEN do not trigger CI, so the
+#                     required check would never run.
+# And one repo setting: Settings -> General -> "Allow auto-merge".
+# =============================================================================
+
+name: Daily tech digest
+
+on:
+  schedule:
+    - cron: "15 1 * * *" # 01:15 UTC = 07:00 Nepal time
+  workflow_dispatch:
+
+concurrency:
+  group: daily-post
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.BLOG_BOT_TOKEN }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Write today's post
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/generate-daily-post.mjs
+
+      - name: Anything new?
+        id: diff
+        run: |
+          if [ -z "$(git status --porcelain content/daily)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No new post today."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check the site still builds
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          npm ci
+          npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+
+      - name: Open pull request and auto-merge
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.BLOG_BOT_TOKEN }}
+        run: |
+          DATE=$(date -u -d '+5 hours 45 minutes' +%F)
+          BRANCH="daily-post/$DATE"
+          git config user.name "${{ github.repository_owner }}"
+          git config user.email "${{ github.repository_owner }}@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add content/daily
+          git commit -m "post: tech digest $DATE"
+          git push --force origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" \
+            --title "post: tech digest $DATE" \
+            --body "Automated daily tech digest. Merges itself once CI is green."
+          gh pr merge "$BRANCH" --auto --merge --delete-branch
