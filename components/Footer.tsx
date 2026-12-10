@@ -24,7 +24,7 @@ export default function Footer() {
               {siteConfig.role} · {siteConfig.location}
             </p>
             <p className="text-ink-subtle text-sm mt-2">
-              Designed & built from scratch with Next.js, Tailwind & GSAP.
+              Portfolio of Sumeet Shrestha (also written Sumit Shrestha). Designed &amp; built from scratch with Next.js, Tailwind &amp; GSAP.
             </p>
           </div>
 
