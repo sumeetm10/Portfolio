@@ -9,8 +9,10 @@ export const siteConfig = {
   initials: "SS",
   role: "Full-Stack Developer",
   tagline: "Full-Stack Developer crafting real-time, data-driven web experiences.",
+  // Alternate spellings people search for — used in metadata + JSON-LD.
+  alternateNames: ["Sumit Shrestha", "Sumeet"],
   description:
-    "Senior Developer at NepseTrading. I build fast, reliable web platforms — real-time data feeds, interactive charts, and full-stack applications with Next.js, NestJS, and Postgres.",
+    "Sumeet Shrestha (Sumit Shrestha) — Senior Developer at NepseTrading in Kathmandu, Nepal. I build fast, reliable web platforms — real-time data feeds, interactive charts, and full-stack applications with Next.js, NestJS, and Postgres.",
   // Production domain — drives metadata, OG, canonical, sitemap, robots, JSON-LD
   url: "https://www.shresthasumeet.com.np",
   ogImage: "/og.png",
@@ -25,6 +27,11 @@ export const siteConfig = {
   },
   keywords: [
     "Sumeet Shrestha",
+    "Sumit Shrestha",
+    "Sumeet Shrestha developer",
+    "Sumit Shrestha developer",
+    "Sumeet Shrestha Nepal",
+    "Sumeet Shrestha portfolio",
     "Full-Stack Developer",
     "Next.js Developer",
     "NestJS Developer",
@@ -378,6 +385,10 @@ export const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: siteConfig.name,
+  alternateName: siteConfig.alternateNames,
+  givenName: "Sumeet",
+  familyName: "Shrestha",
+  description: siteConfig.description,
   jobTitle: siteConfig.role,
   email: siteConfig.email,
   url: siteConfig.url,
@@ -397,7 +408,11 @@ export const jsonLd = {
     addressLocality: "Kathmandu",
     addressCountry: "Nepal",
   },
-  sameAs: [siteConfig.links.github, siteConfig.links.linkedin],
+  sameAs: [
+    siteConfig.links.github,
+    siteConfig.links.linkedin,
+    "https://nepsetrading.com/our-team",
+  ],
   knowsAbout: [
     "Next.js",
     "NestJS",
