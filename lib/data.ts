@@ -309,25 +309,6 @@ export const projects = [
     category: "Tooling",
   },
   {
-    slug: "jw-landscaping",
-    name: "J&W Landscaping",
-    tagline: "One-page business site concept with motion and a before/after gallery.",
-    description:
-      "Website mockup for a landscaping business — responsive one-pager with Motion animations, a before/after photo gallery, a scripted image-processing pipeline, and data-driven content.",
-    role: "Freelance",
-    year: "2026",
-    tech: ["React", "TypeScript", "Vite", "Tailwind v4", "Motion"],
-    highlights: [
-      "Before/after gallery from a scripted image pipeline",
-      "Verified at 1440 / 768 / 375 / 320 breakpoints",
-      "All business content driven from one data file",
-    ],
-    liveUrl: "https://jw-landscaping.vercel.app",
-    repoUrl: "https://github.com/sumeetm10/jw-landscaping",
-    featured: false,
-    category: "Client Work",
-  },
-  {
     slug: "dashboard-ui",
     name: "Dashboard UI",
     tagline: "Modern admin dashboard interface kit.",
