@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -254,7 +254,11 @@ function ProjectCard({
 }
 
 function ProjectVisual({ project }: { project: (typeof projects)[number] }) {
-  // Stylized visual placeholder — gradient + initials/name + dot grid
+  // Live projects with a recorded clip show it in a browser-window frame.
+  if (project.video && project.liveUrl) {
+    return <ProjectVideo project={project} />;
+  }
+  // Otherwise: stylized placeholder — gradient + name + dot grid
   // + animated hover sheen
   return (
     <div className="relative aspect-[4/3] lg:aspect-[5/6] rounded-2xl overflow-hidden border border-line bg-gradient-to-br from-bg-elevated via-bg-soft to-bg">
@@ -307,6 +311,63 @@ function ProjectVisual({ project }: { project: (typeof projects)[number] }) {
       <div className="absolute top-3 right-3 h-3 w-3 border-r border-t border-accent/40 group-hover:border-accent transition-colors duration-500" />
       <div className="absolute bottom-3 left-3 h-3 w-3 border-l border-b border-accent/40 group-hover:border-accent transition-colors duration-500" />
       <div className="absolute bottom-3 right-3 h-3 w-3 border-r border-b border-accent/40 group-hover:border-accent transition-colors duration-500" />
+    </div>
+  );
+}
+
+// =============================================================
+// ProjectVideo — a short muted screen recording of the live site,
+// shown inside a browser-window frame. It only plays while the card
+// is on screen (saves battery and bandwidth), and stays on its poster
+// frame for visitors who prefer reduced motion.
+// =============================================================
+function ProjectVideo({ project }: { project: (typeof projects)[number] }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const host = project.liveUrl ? new URL(project.liveUrl).host.replace(/^www\./, "") : "";
+
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          v.play().catch(() => {});
+        } else {
+          v.pause();
+        }
+      },
+      { threshold: 0.35 }
+    );
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <div className="flex h-full items-center">
+      <div className="w-full overflow-hidden rounded-xl border border-line bg-bg-elevated shadow-2xl shadow-black/30 transition-transform duration-500 group-hover:-translate-y-1">
+        {/* Browser chrome */}
+        <div className="flex items-center gap-2 border-b border-line px-3 py-2">
+          <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
+          <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
+          <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
+          <span className="ml-2 flex-1 truncate rounded-md bg-ink/[0.06] px-2 py-0.5 text-center font-mono text-[10px] text-ink-subtle">
+            {host}
+          </span>
+        </div>
+        <video
+          ref={videoRef}
+          className="block aspect-[16/10] w-full bg-bg object-cover object-top"
+          poster={`${project.video}.jpg`}
+          muted
+          loop
+          playsInline
+          preload="none"
+          aria-label={`Screen recording of ${project.name}`}
+        >
+          <source src={`${project.video}.mp4`} type="video/mp4" />
+        </video>
+      </div>
     </div>
   );
 }
