@@ -18,7 +18,8 @@ export const siteConfig = {
   location: "Kathmandu, Nepal",
   email: "sthasumit676@gmail.com",
   avatar: "/sumeet-avatar.webp", // square face crop (navbar logo)
-  portrait: "/sumeet-portrait.webp", // hero + About photo
+  portrait: "/sumeet-portrait.webp", // hero cutout
+  aboutPhoto: "/about-photo.webp", // About section cutout
   resumeFile: "/resume", // Routes to printable resume page
   links: {
     github: "https://github.com/sumeetm10",

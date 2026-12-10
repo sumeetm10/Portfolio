@@ -83,17 +83,6 @@ export default function About() {
         scrollTrigger: { trigger: ".about-photo", start: "top 85%" },
       });
 
-      // Corner brackets pop in
-      gsap.from(".photo-bracket", {
-        scale: 0,
-        opacity: 0,
-        duration: 0.6,
-        stagger: 0.1,
-        delay: 0.6,
-        ease: "power3.out",
-        scrollTrigger: { trigger: ".about-photo", start: "top 85%" },
-      });
-
       // Chip entrance — each one pops in from a random angle
       gsap.from(".about-chip", {
         opacity: 0,
@@ -119,26 +108,6 @@ export default function About() {
         yoyo: true,
         ease: "sine.inOut",
         delay: 1.4, // after entrance settles
-      }));
-
-      // Scanline sweeps across the photo every ~5s. Animates transform
-      // (y), not top — top would force a layout recalc every frame.
-      loops.push(gsap.fromTo(".photo-scanline", { y: 0 }, {
-        y: () => (photoRef.current?.offsetHeight ?? 0),
-        invalidateOnRefresh: true,
-        duration: 3.5,
-        repeat: -1,
-        ease: "none",
-        repeatDelay: 1.5,
-      }));
-
-      // REC indicator pulses
-      loops.push(gsap.to(".rec-dot", {
-        opacity: 0.3,
-        duration: 0.8,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
       }));
 
       // Each chip drifts subtly on its own rhythm
@@ -244,56 +213,24 @@ export default function About() {
           ref={compositionRef}
           className="photo-composition lg:col-span-6 relative flex items-center justify-center min-h-[560px]"
         >
-          {/* Main photo container */}
+          {/* Main photo — transparent cutout with a red glow behind it */}
           <div
             ref={photoRef}
-            className="about-photo relative w-[280px] sm:w-[340px] lg:w-[380px] aspect-[4/5] rounded-2xl overflow-hidden border border-line will-change-transform"
+            className="about-photo relative w-[300px] sm:w-[360px] lg:w-[420px] will-change-transform"
             style={{ transformStyle: "preserve-3d" }}
           >
+            <div
+              aria-hidden
+              className="absolute left-1/2 top-[38%] -translate-x-1/2 -translate-y-1/2 h-[75%] w-[90%] rounded-full bg-accent/30 blur-[80px]"
+            />
             <Image
-              src={siteConfig.portrait}
+              src={siteConfig.aboutPhoto}
               alt={`${siteConfig.name} — ${siteConfig.role}`}
-              fill
-              sizes="(max-width: 1024px) 100vw, 40vw"
-              className="object-cover"
-              priority={false}
+              width={800}
+              height={1124}
+              sizes="(max-width: 640px) 300px, (max-width: 1024px) 360px, 420px"
+              className="relative h-auto w-full [filter:drop-shadow(0_0_26px_rgb(var(--c-accent)/0.45))_drop-shadow(0_0_2px_rgb(var(--c-accent)/0.6))]"
             />
-
-            {/* Subtle accent vignette */}
-            <div
-              className="absolute inset-0 pointer-events-none"
-              style={{
-                background:
-                  "radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.4) 100%)",
-              }}
-            />
-
-            {/* Scanline */}
-            <div
-              className="photo-scanline absolute inset-x-0 top-0 h-[2px] pointer-events-none"
-              style={{
-                background:
-                  "linear-gradient(90deg, transparent, rgba(239,68,68,0.7), transparent)",
-                boxShadow: "0 0 12px rgba(239,68,68,0.6)",
-              }}
-            />
-
-            {/* REC indicator */}
-            <div className="absolute top-3 left-3 flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-accent">
-              <span className="rec-dot h-1.5 w-1.5 rounded-full bg-accent" />
-              REC
-            </div>
-
-            {/* Timecode-style label */}
-            <div className="absolute top-3 right-3 font-mono text-[10px] text-accent/70">
-              00:01:42:18
-            </div>
-
-            {/* Corner brackets — viewfinder feel */}
-            <span className="photo-bracket absolute top-2 left-2 h-3 w-3 border-l-2 border-t-2 border-accent" />
-            <span className="photo-bracket absolute top-2 right-2 h-3 w-3 border-r-2 border-t-2 border-accent" />
-            <span className="photo-bracket absolute bottom-2 left-2 h-3 w-3 border-l-2 border-b-2 border-accent" />
-            <span className="photo-bracket absolute bottom-2 right-2 h-3 w-3 border-r-2 border-b-2 border-accent" />
           </div>
 
           {/* Floating chips around the photo */}
