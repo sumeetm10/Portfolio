@@ -17,7 +17,8 @@ export const siteConfig = {
   url: "https://www.shresthasumeet.com.np",
   location: "Kathmandu, Nepal",
   email: "sthasumit676@gmail.com",
-  avatar: "https://avatars.githubusercontent.com/u/245657544?v=4",
+  avatar: "/sumeet-avatar.webp", // square face crop (navbar logo)
+  portrait: "/sumeet-portrait.webp", // hero + About photo
   resumeFile: "/resume", // Routes to printable resume page
   links: {
     github: "https://github.com/sumeetm10",
@@ -390,7 +391,7 @@ export const jsonLd = {
   jobTitle: siteConfig.role,
   email: siteConfig.email,
   url: siteConfig.url,
-  image: siteConfig.avatar,
+  image: `${siteConfig.url}${siteConfig.portrait}`,
   worksFor: {
     "@type": "Organization",
     name: "NepseTrading",

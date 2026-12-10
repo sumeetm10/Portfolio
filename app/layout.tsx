@@ -76,8 +76,7 @@ export default function RootLayout({
           }}
         />
         {/* PNG icon + apple-touch-icon + manifest links are added automatically
-            from app/icon.tsx, app/apple-icon.tsx and app/manifest.ts */}
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+            from app/icon.png, app/apple-icon.png and app/manifest.ts */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

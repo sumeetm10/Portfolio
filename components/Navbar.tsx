@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
@@ -308,7 +309,15 @@ export default function Navbar() {
             className="nav-brand flex items-center group relative shrink-0"
             aria-label="Home"
           >
-            <span className="relative flex h-8 w-8 items-center justify-center rounded-md bg-accent/10 border border-accent/30 font-mono text-sm font-bold text-accent overflow-hidden transition-colors group-hover:bg-accent/20">
+            <span className="relative flex h-9 w-9 items-center justify-center rounded-full border border-accent/40 overflow-hidden transition-transform group-hover:scale-105">
+              <Image
+                src={siteConfig.avatar}
+                alt={siteConfig.name}
+                width={36}
+                height={36}
+                priority
+                className="h-full w-full object-cover"
+              />
               <span
                 className="brand-shimmer absolute inset-0 pointer-events-none"
                 style={{
@@ -318,7 +327,6 @@ export default function Navbar() {
                   backgroundPosition: "-150% 0",
                 }}
               />
-              <span className="relative">{siteConfig.initials}</span>
             </span>
             <span
               ref={brandTextRef}
